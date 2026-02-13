@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Valentine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Debug Panel -->
+    <div id="debugPanel">
+        <div><strong>🎥 Camera:</strong> <span id="cameraStatus" class="status-waiting">Initializing...</span></div>
+        <div><strong>👋 Hand:</strong> <span id="handStatus" class="status-waiting">Not detected</span></div>
+        <div><strong>✋ Gesture:</strong> <span id="gestureStatus">None</span></div>
+        <div><strong>📊 Progress:</strong> <span id="sequenceStatus">0/3</span></div>
+        <div style="margin-top: 10px; font-size: 11px; opacity: 0.7;">
+            Show hand to camera →
+        </div>
+    </div>
+
+    <!-- Camera Preview in Corner -->
+    <div id="cameraPreview">
+        <video id="videoElement" autoplay playsinline muted></video>
+        <canvas id="canvasElement"></canvas>
+    </div>
+
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="container" id="mainContainer">
+        <!-- Locked State -->
+        <div id="lockedState">
+            <div class="lock-icon">🔒</div>
+            <h1>Secret Valentine</h1>
+            <p class="instruction">Show the gestures to unlock</p>
+            
+            <!-- CENTERED HINT -->
+            <div class="gesture-hint">
+                <span>☝️</span>
+                <span>→</span>
+                <span>♡</span>
+                <span>→</span>
+                <span>✌️</span>
+            </div>
+            
+            <div class="gesture-progress">
+                <div class="gesture-step active" id="step1">☝️</div>
+                <div class="gesture-step" id="step2">♡</div>
+                <div class="gesture-step" id="step3">✌️</div>
+            </div>
+        </div>
+
+        <!-- Unlocked State -->
+        <div id="unlockedState">
+            <h1 class="unlocked-title">💝 Unlocked!</h1>
+            <div class="envelope-container" id="envelopeContainer">
+                <div class="envelope"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Modal -->
+    <div id="letterModal">
+        <div class="letter-content">
+            <button class="letter-close" onclick="closeLetter()">×</button>
+            <div class="letter-header">
+                <h2>To My Valentine</h2>
+                <div class="date">February 14, 2026</div>
+            </div>
+            <div class="letter-body">
+                <p>In a world full of temporary things, you are a perpetual feeling. Every moment with you feels like a beautiful dream I never want to wake up from.</p>
+                
+                <p>Your smile lights up my darkest days, and your laughter is the melody my heart dances to. When I look into your eyes, I see a future filled with endless possibilities and boundless love.</p>
+                
+                <p>You've taught me that love isn't just a word or a feeling, it's a choice we make every single day. It's in the little things: the way you understand me without words, the comfort of your presence, and the warmth of your touch.</p>
+                
+                <p>Thank you for being my partner, my best friend, and my greatest adventure. Thank you for choosing me, for believing in us, and for making every ordinary day feel extraordinary.</p>
+                
+                <p>Today and always, I want you to know that you are cherished, you are adored, and you are deeply loved. Not just on Valentine's Day, but every single day of our lives together.</p>
+                
+                <p>Here's to us to the memories we've made and the countless moments yet to come. You are my forever, my always, my everything.</p>
+            </div>
+            <div class="letter-signature">
+                With all my love,<br>
+                <br> Dewa Dharma
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="instrumental.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- MediaPipe -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1646424915/hands.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1620248357/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils@0.3.1620248257/drawing_utils.js" crossorigin="anonymous"></script>
+    
+    <!-- Main Script -->
+    <script src="script.js"></script>
+</body>
+</html>
